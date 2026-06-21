@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      width: 320px;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: #0a0a12;
+      color: #e8e8f0;
+      padding: 16px;
+    }
+    .header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .header h1 {
+      font-size: 16px;
+      font-weight: 700;
+      background: linear-gradient(135deg, #FF69B4, #8B5CF6);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .status {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 20px;
+      font-size: 11px;
+      font-weight: 500;
+    }
+    .status.online { background: rgba(34, 197, 94, 0.15); color: #22c55e; }
+    .status.offline { background: rgba(239, 68, 68, 0.15); color: #ef4444; }
+    .status-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+    }
+    .status.online .status-dot { background: #22c55e; box-shadow: 0 0 6px #22c55e; }
+    .status.offline .status-dot { background: #ef4444; }
+    .stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .stat-card {
+      background: rgba(26, 26, 40, 0.7);
+      border: 1px solid rgba(46, 46, 70, 0.5);
+      border-radius: 12px;
+      padding: 12px;
+      text-align: center;
+    }
+    .stat-card .value {
+      font-size: 20px;
+      font-weight: 700;
+      color: #e8e8f0;
+    }
+    .stat-card .label {
+      font-size: 10px;
+      color: #8888aa;
+      margin-top: 2px;
+    }
+    .stat-card.tips .value { color: #FF69B4; }
+    .stat-card.msgs .value { color: #8B5CF6; }
+    .info {
+      font-size: 11px;
+      color: #8888aa;
+      padding: 10px;
+      background: rgba(22, 22, 40, 0.5);
+      border-radius: 10px;
+      border: 1px solid rgba(46, 46, 70, 0.3);
+    }
+    .info .row {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 4px;
+    }
+    .info .row:last-child { margin-bottom: 0; }
+    .actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .btn {
+      flex: 1;
+      padding: 8px;
+      border: 1px solid rgba(46, 46, 70, 0.5);
+      border-radius: 10px;
+      background: rgba(26, 26, 40, 0.7);
+      color: #e8e8f0;
+      font-size: 11px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .btn:hover { background: rgba(36, 36, 56, 0.8); border-color: rgba(139, 92, 246, 0.3); }
+    .btn.primary {
+      background: linear-gradient(135deg, rgba(255, 105, 180, 0.2), rgba(139, 92, 246, 0.2));
+      border-color: rgba(139, 92, 246, 0.3);
+    }
+    .btn.primary:hover { background: linear-gradient(135deg, rgba(255, 105, 180, 0.3), rgba(139, 92, 246, 0.3)); }
+    .footer { margin-top: 12px; text-align: center; font-size: 9px; color: #6666aa; }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <div>
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+        <rect width="24" height="24" rx="6" fill="url(#g)"/>
+        <path d="M7 12h10M12 7v10" stroke="white" stroke-width="2" stroke-linecap="round"/>
+        <defs><linearGradient id="g" x1="0" y1="0" x2="24" y2="24"><stop stop-color="#FF69B4"/><stop offset="1" stop-color="#8B5CF6"/></linearGradient></defs>
+      </svg>
+    </div>
+    <h1>StreamTracker Hub</h1>
+    <div class="status offline" id="statusBadge">
+      <span class="status-dot"></span>
+      <span id="statusText">Offline</span>
+    </div>
+  </div>
+
+  <div class="stats">
+    <div class="stat-card tips">
+      <div class="value" id="tipCount">0</div>
+      <div class="label">Tips capturados</div>
+    </div>
+    <div class="stat-card msgs">
+      <div class="value" id="msgCount">0</div>
+      <div class="label">Mensajes</div>
+    </div>
+  </div>
+
+  <div class="info">
+    <div class="row"><span>Estado App</span><span id="appStatus">Verificando...</span></div>
+    <div class="row"><span>Última sincronización</span><span id="lastSync">-</span></div>
+    <div class="row"><span>Plataformas activas</span><span id="platforms">-</span></div>
+  </div>
+
+  <div class="actions">
+    <button class="btn primary" id="checkBtn">🔄 Verificar conexión</button>
+    <button class="btn" id="clearBtn">🗑️ Limpiar stats</button>
+  </div>
+
+  <div class="footer">StreamTracker v1.0 · Extensión Hub</div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

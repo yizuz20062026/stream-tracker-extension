@@ -1,0 +1,42 @@
+{
+  "manifest_version": 3,
+  "name": "StreamTracker Hub",
+  "description": "Captura tips y mensajes de Chaturbate y MyFreeCams y los envía a StreamTracker",
+  "version": "1.0.0",
+  "permissions": ["storage", "alarms", "scripting"],
+  "host_permissions": [
+    "https://chaturbate.com/*",
+    "https://*.chaturbate.com/*",
+    "https://myfreecams.com/*",
+    "https://*.myfreecams.com/*",
+    "http://localhost:3000/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://chaturbate.com/*", "https://*.chaturbate.com/*"],
+      "js": ["content-cb.js"],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": ["https://myfreecams.com/*", "https://*.myfreecams.com/*"],
+      "js": ["content-mfc.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "48": "icons/icon-48.png",
+      "128": "icons/icon-128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon-16.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  }
+}
